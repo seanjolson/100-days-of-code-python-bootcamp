@@ -1,40 +1,45 @@
-# Import turtle module
-from turtle import Turtle, Screen
+# Import modules
+import turtle
 import random
+import colorgram
 
-turtle = Turtle()
+# Set color mode
+turtle.colormode(255)
 
-turtle.shape("turtle")
-turtle.color("green")
-turtle.showturtle()
+# Create turtle object
+crush = turtle.Turtle()
+crush.hideturtle()
 
-def draw_square():
-    for i in range(4):
-        turtle.forward(100)
-        turtle.right(90)
+def draw_painting(image, num_colors, bg_color="white", grid_size=10, dot_size=20, gap_size=50):
+    # Extract 10 colors from an image
+    colors = colorgram.extract(image, num_colors)
 
-def draw_dashed_line():
-    for i in range(15):
-        turtle.forward(10)
-        turtle.penup()
-        turtle.forward(10)
-        turtle.pendown()
+    # Format color data
+    palette = []
 
-def draw_multi_shape():
-    for i in range(3, 11):
-        angle = 360 / i
+    for color in range(len(colors)):
+        color_tuple = (colors[color].rgb.r, colors[color].rgb.g, colors[color].rgb.b)
+        palette.append(color_tuple)
 
-        r = random.random()
-        g = random.random()
-        b = random.random()
+    # Create painting
+    turtle.bgcolor(bg_color)
+    crush.speed("fastest")
 
-        turtle.pencolor(r, g, b)
+    for y in range(grid_size):
+        for x in range(grid_size):
+            crush.dot(dot_size, random.choice(palette))
+            crush.penup()
+            crush.forward(gap_size)
+            crush.pendown()
 
-        for j in range(i):
-            turtle.forward(100)
-            turtle.right(angle)
+        crush.penup()
+        crush.backward(grid_size * gap_size)
+        crush.right(90)
+        crush.forward(gap_size)
+        crush.left(90)
+        crush.pendown()
 
-draw_multi_shape()
-
-screen = Screen()
+draw_painting("Images/italy.jpeg", 30)
+    
+screen = turtle.Screen()
 screen.exitonclick()
